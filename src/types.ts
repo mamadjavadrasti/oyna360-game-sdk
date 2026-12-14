@@ -30,6 +30,7 @@ export interface SdkGameInfo {
 
 /** Same shape as platform `platform:init` / lobby SdkInitPayload. */
 export interface SdkInitPayload {
+  entryMode?: 'standard' | 'quick_start';
   session: SdkSession;
   user: SdkUser;
   game: SdkGameInfo;

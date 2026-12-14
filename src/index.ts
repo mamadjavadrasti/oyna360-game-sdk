@@ -107,6 +107,7 @@ function asInitPayload(
     avatar: message.avatar,
     avatarBases: message.avatarBases,
     lobby: message.lobby,
+    entryMode: message.entryMode === 'quick_start' ? 'quick_start' : undefined,
   };
 }
 

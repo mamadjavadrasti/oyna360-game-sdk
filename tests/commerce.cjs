@@ -77,7 +77,7 @@ function runtime(embedded) {
       };
     },
     require: (name) => {
-      if (name === "./types") return { SDK_VERSION: "0.7.0" };
+      if (name === "./types") return require("../dist/types");
       throw Error(name);
     },
   };
@@ -87,7 +87,7 @@ function runtime(embedded) {
 test("release version is identical in package, source and emitted distribution", () => {
   const pkg = require("../package.json"),
     { SDK_VERSION } = require("../dist/types");
-  assert.equal(pkg.version, "0.7.0");
+  assert.equal(pkg.version, "0.7.4");
   assert.equal(SDK_VERSION, pkg.version);
   assert.equal(require("../dist").PlatformSDK.version, pkg.version);
 });

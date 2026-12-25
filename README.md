@@ -11,7 +11,7 @@ SDK رسمی اتصال **بازی شما** به **پلتفرم oyna360**.
 - در **Production** داخل iframe پلتفرم کار کند
 - در **Development** بدون iframe، مستقیم به سرور oyna360 وصل شود
 
-**نسخهٔ پکیج:** `0.7.1` · شناسهٔ runtime در `PlatformSDK.version`: `0.7.0` · بدون وابستگی runtime
+**نسخهٔ پکیج:** `0.7.4` · شناسهٔ runtime در `PlatformSDK.version`: `0.7.4` · بدون وابستگی runtime
 
 > برای لابی ۳D و لود آواتار از [`@oyna360/lobby-babylon`](https://www.npmjs.com/package/@oyna360/lobby-babylon) استفاده کنید؛ `@oyna360/lobby-sdk` فقط Core شبکه و state است. [مرجع استاندارد آواتار و راهنمای AI](https://github.com/mamadjavadrasti/oyna360-lobby-babylon/blob/master/docs/08-avatars.md).
 
@@ -187,7 +187,7 @@ await PlatformSDK.init();
 
 Production از `postMessage` به parent استفاده می‌کند؛ Direct Dev همان endpointهای REST را با session token صدا می‌زند.
 
-`PlatformSDK.version` → `'0.7.0'` (نسخهٔ پکیج npm: `0.7.1`)
+`PlatformSDK.version` → `'0.7.4'` (نسخهٔ پکیج npm: `0.7.4`)
 
 ---
 
@@ -217,3 +217,15 @@ const lobby = await PlatformLobby.create({
 ## لایسنس
 
 MIT
+
+### حضور همراه‌های سیستمی
+
+فقط روی سرور بازی از `@oyna360/game-sdk/server` استفاده کنید. کلید اختصاصی هر بازی باید در تنظیمات سرور بماند.
+
+```js
+import { companionPresence } from "@oyna360/game-sdk/server";
+const sync = companionPresence({apiBase, slug, key: process.env.OYNA_COMPANION_KEY});
+const accounts = await sync(activeSlots);
+```
+
+فهرست کامل شناسه‌های عددی از پیش ثبت‌شده را هنگام تغییر و هر ۱۰ ثانیه بفرستید. برای خروج همه، آرایهٔ خالی بفرستید. حضور پس از ۳۰ ثانیه بدون گزارش منقضی می‌شود. حساب‌های نوع `COMPANION` در تعداد کل افراد حاضر محاسبه می‌شوند و نشست انسانی یا دسترسی به کیف پول نمی‌گیرند.

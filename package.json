@@ -1,6 +1,6 @@
 {
   "name": "@oyna360/game-sdk",
-  "version": "0.7.3",
+  "version": "0.7.4",
   "description": "oyna360 Game SDK — postMessage bridge, Developer Environment credentials, and Direct Development Mode.",
   "license": "MIT",
   "author": "oyna360",
@@ -15,6 +15,10 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "default": "./dist/server.js"
+    },
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
